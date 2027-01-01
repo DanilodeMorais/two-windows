@@ -1,0 +1,25 @@
+{
+  "name": "two-windows",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node tools/serve.ts --watch",
+    "build": "node tools/build.ts",
+    "pictures": "node tools/pictures.ts",
+    "serve": "node tools/serve.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'tests/unit/*.test.ts' 'src/**/*.test.ts'",
+    "test:e2e": "node tests/e2e/run.ts",
+    "check": "npm run typecheck && npm test && npm run build && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "subset-font": "2.10.0",
+    "typescript": "7.1.2"
+  }
+}

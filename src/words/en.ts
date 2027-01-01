@@ -1,0 +1,27 @@
+import type { Words } from './shape.ts';
+export const words: Words = {
+  lang: 'en', locale: 'en', title: 'Two Windows', tagline: 'The room is here. The sky is theirs.', by: 'Danilo de Morais', skip: 'Skip to how it works',
+  description: 'A window onto the sky of someone far away. The swallow leaves one screen and arrives on the other, and the devices never talk.',
+  other: { lang: 'pt-BR', label: 'PT', full: 'Versão em português' },
+  at: ({ en }) => `in ${en}`, of: ({ en }) => `from ${en}`, to: ({ en }) => `to ${en}`,
+  sky: (of) => of.replace('from ', 'sky over '), tomorrow: 'tomorrow', yesterday: 'yesterday',
+  change: (name) => `${name}. Change the city of this room`, windowLabel: (room, sky, roomTime, skyTime) => `Painting: a room ${room} at ${roomTime}. The window shows the ${sky.replace('from ', 'sky over ')}, where it is ${skyTime}.`,
+  bird: { resting: (at) => `The swallow is ${at}.`, leaving: (of, to) => `It left ${of.replace('from ', '')} and is going ${to}.`, between: (to) => `It is on its way ${to}.`, arriving: (at) => `It is arriving ${at}.`, awayNote: (of, seconds) => `A swallow is coming ${of} with a note. ${seconds} s to go.`, note: 'It brought you a note.' },
+  send: 'Send to someone', reply: 'Reply', phone: 'Open one on a phone', device: 'Open on another screen', both: 'See both windows', now: 'Back to now',
+  day: { label: 'Time of day in both cities', now: 'now', value: (a, b) => `${a}, ${b}`, good: (ranges) => `Good time to call: ${ranges}.`, range: (from, to) => `${from} to ${to}`, and: ' and ' },
+  pick: { room: 'Which city?', find: 'Name of the city', none: 'This city is not on the list. Choose one nearby: the sky is almost the same.', close: 'Close' },
+  letter: { title: (at) => `For someone ${at}`, note: 'A note for the swallow to carry, if you like', left: (count) => `${count} ${count === 1 ? 'character' : 'characters'} left`, privacy: 'The note travels inside the link and never goes through a server of mine. Anyone with the link can read it.', share: 'Send', copy: 'Copy the link', copied: 'Link copied', failed: 'Could not copy. Select the link above and copy it.', message: (of) => `I opened a window onto the ${of.replace('from ', 'sky over ')}. A swallow is about to arrive at yours.` },
+  code: { title: 'Point your phone camera here', text: (of) => `The ${of.replace('from ', '')} window opens on the phone. Put both side by side and wait: the swallow leaves one screen and arrives on the other.`, back: 'Bring the window back', picture: 'QR code with the address of the other window' },
+  paper: { read: 'Read the note', from: (of) => `It came ${of}`, close: 'Keep it' },
+  plain: 'This browser cannot paint the windows (WebGL 2 is missing). The times below are right.', without: 'The windows are painted live with JavaScript. With it turned off, this picture stays.',
+  picture: 'Two oil paintings of open windows, each with a jar of flowers on the sill. One sky is at the end of the afternoon; the other is in full daylight, and a swallow rests there.',
+  clock: { right: 'The clock of this device is right.', wrong: (minutes) => `The clock of this device is wrong by ${minutes}. It is already corrected here.` },
+  below: {
+    how: 'How the swallow crosses',
+    steps: ['Each window knows only two things: the two cities and the time.', 'The whole flight is calculated from the time. It starts over every 48 seconds, the same on every device in the world.', 'So when the swallow vanishes from one screen, the other already knows it is next. No message passes between them.', 'Once open, both windows work even in airplane mode.'],
+    real: 'What is real', realList: ['The time in each city', 'Where the Sun and the Moon are, and the phase of the Moon', 'The brightest stars, each in its place', 'The direction: each window faces the other city'],
+    made: 'What is painting', madeList: ['The clouds: this is not a weather forecast', 'The houses, the hills and the water', 'The room, the flowers and the swallow'],
+    limits: 'Good to know', limitList: ['“Good time to call” assumes people are awake from 8 am to 10 pm. You know the person better than I do.', 'The page guesses your city from the time zone of the device and never asks where you are. If it is wrong, press the name to change it.', 'No ads, no account and nothing that follows you.'],
+    author: 'Idea, painting and code by Danilo de Morais.', code: 'Code on GitHub', portfolio: 'My portfolio', licences: 'Licences',
+  },
+};
